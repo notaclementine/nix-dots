@@ -66,16 +66,6 @@
       };
       languages = {
         bash.enable = true;
-        csharp = {
-          enable = true;
-          lsp.servers = ["roslyn-ls"];
-          extensions.roslyn-nvim = {
-            enable = true;
-            setupOpts = {
-              filewatching = "off";
-            };
-          };
-        };
         enableExtraDiagnostics = true;
         enableFormat = true;
         enableTreesitter = true;

@@ -17,7 +17,7 @@
         };
         sessionVariables.LD_LIBRARY_PATH = "/usr/lib/wsl/lib";
         systemPackages = with pkgs; [
-          self'.packages.nvim-qwerty
+          self'.packages.nvim-qwerty-work
           dart-sass
           python3
         ];
