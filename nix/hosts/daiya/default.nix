@@ -14,6 +14,7 @@
       daiya-hardware
       headless
       limine
+      technitium
     ];
   };
 }

@@ -12,6 +12,7 @@
       clementine-headless
       headless
       limine
+      technitium
     ];
   };
 }
