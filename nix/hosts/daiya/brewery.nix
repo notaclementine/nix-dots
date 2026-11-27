@@ -16,6 +16,10 @@
       '';
     };
     systemd.services.brewery.environment.BREWERY_PUBLIC_URL = "https://git.ts.econnah.uk";
+    users = {
+      users.git.uid = 999;
+      groups.git.gid = 999;
+    };
     security = {
       nix-secrets.secrets."other/brewery" = {
         recipients = [

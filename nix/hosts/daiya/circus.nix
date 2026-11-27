@@ -144,11 +144,17 @@
       };
     };
 
-    users.groups.rafware.members = [
-      "circus"
-      "circus-evaluator"
-      "circus-queue-runner"
-      "circus-server"
-    ];
+    users = {
+      users.circus.uid = 998;
+      groups = {
+        circus.gid = 998;
+        rafware.members = [
+          "circus"
+          "circus-evaluator"
+          "circus-queue-runner"
+          "circus-server"
+        ];
+      };
+    };
   };
 }

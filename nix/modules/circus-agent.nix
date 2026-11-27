@@ -24,6 +24,10 @@
         cores = 0;
       };
     };
+    users = {
+      users.circus-agent.uid = 997;
+      groups.circus-agent.gid = 997;
+    };
     system.nixos-core.persistence.stores."/persistent".directories = [
       {
         group = "circus-agent";
