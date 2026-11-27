@@ -5,6 +5,7 @@
         "clementine/linux" = {
           neededForUsers = true;
           recipients = [
+            "anju"
             "daiya"
             "fido"
             "kaie"

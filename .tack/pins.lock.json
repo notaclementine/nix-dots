@@ -286,9 +286,9 @@
     "type": "github",
     "owner": "notaclementine",
     "repo": "secrets",
-    "rev": "e6f365beeb1103e5a0dae421c5ffcd3c53f3457a",
-    "narHash": "sha256-ZnCuXJ2p1sZbu5iVWuwFClrGXL8hX7z/iZAGTqTceQs=",
-    "lastModified": 1796359108,
+    "rev": "0e6344c1c5a64af1a8bfd71175fcbbae71cedcd9",
+    "narHash": "sha256-nG1aXYYppY1B1uYbm2ZglLxcOuT4xZFhMHFnU9O4c5I=",
+    "lastModified": 1798582525,
     "archive": null,
     "signedBy": {
       "signer": "clementine",
