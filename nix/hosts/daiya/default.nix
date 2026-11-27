@@ -6,6 +6,7 @@
   flake.nixosConfigurations.daiya = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       inputs.brewery.nixosModules.default
+      caddy
       clementine-headless
       daiya-brewery
       daiya-circus
