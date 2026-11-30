@@ -1,4 +1,4 @@
-{inputs, ...}: {
+{moduleWithSystem, ...}: {
   flake = {
     hjemNixosModules.hyprland = {
       config,
@@ -57,17 +57,17 @@
         };
       };
     };
-    nixosModules.hyprland = {
-      disabledModules = ["programs/hyprland.nix"];
-      imports = [inputs.hyprland.nixosModules.default];
+    nixosModules.hyprland = moduleWithSystem ({inputs', ...}: {
       programs = {
         hyprland = {
           enable = true;
           withUWSM = true;
+          package = inputs'.hyprland.packages.hyprland;
+          portalPackage = inputs'.hyprland.packages.xdg-desktop-portal-hyprland;
         };
         uwsm.enable = true;
       };
       environment.sessionVariables.TUIGREET_SESSION_COMMAND = "uwsm start default";
-    };
+    });
   };
 }
