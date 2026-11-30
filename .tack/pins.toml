@@ -18,6 +18,7 @@ crane             = "crane"
 fenix             = "fenix"
 flake-parts       = "flake-parts"
 hjem              = "hjem"
+hyprland          = "hyprland"
 lix               = "lix"
 nixpkgs           = ["nixpkgs", "nixpkgs-lib"]
 rust-analyzer-src = "rust-analyzer"
@@ -118,6 +119,8 @@ url = "github:nix-community/disko"
 url = "github:hercules-ci/flake-parts"
 [inputs.hjem-rum]
 url = "github:snugnug/hjem-rum"
+[inputs.hyprgrass]
+url = "github:horriblename/hyprgrass"
 [inputs.hyprland]
 url = "github:hyprwm/hyprland"
 [inputs.lix]
@@ -127,6 +130,8 @@ omit_inputs = ["nixpkgs-regression", "nix_2_18", "nix2container"]
 url = "github:unnamed-systems/nix-secrets"
 [inputs.sable]
 url = "git+https://git.sable.moe/SableClient/sable-next"
+[inputs.mobile]
+url = "github:vanilla-mobile-nixos/vanilla-mobile-nixos"
 [inputs.vicinae]
 url = "github:vicinaehq/vicinae"
 [inputs.wsl]

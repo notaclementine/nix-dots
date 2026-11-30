@@ -12,8 +12,10 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "hjem": "github:feel-co/hjem",
     "hjem-rum": "github:snugnug/hjem-rum",
+    "hyprgrass": "github:horriblename/hyprgrass",
     "hyprland": "github:hyprwm/hyprland",
     "lix": "git+https://git.lix.systems/lix-project/lix",
+    "mobile": "github:vanilla-mobile-nixos/vanilla-mobile-nixos",
     "ncro": "github:manic-systems/ncro",
     "nh": "github:nix-community/nh",
     "nix-secrets": "github:unnamed-systems/nix-secrets",
@@ -149,6 +151,15 @@
     "lastModified": 1796063107,
     "public": true
   },
+  "hyprgrass": {
+    "type": "github",
+    "owner": "horriblename",
+    "repo": "hyprgrass",
+    "rev": "74650ab8d552c3bd65ff8ae6358e673e913efdeb",
+    "narHash": "sha256-VYGX0vRFSogDZRH4/RjfCfWrgT4pCNUuYlCtf9lzirk=",
+    "lastModified": 1796208701,
+    "public": true
+  },
   "hyprland": {
     "type": "github",
     "owner": "hyprwm",
@@ -165,6 +176,15 @@
     "rev": "011a292bda9a02d44433b0d85fd570453f865173",
     "narHash": "sha256-ygO+NNgDeafKrdfR9ONvYI60gMzwyKR3m+JhKa2TUpE=",
     "lastModified": 1796137678
+  },
+  "mobile": {
+    "type": "github",
+    "owner": "vanilla-mobile-nixos",
+    "repo": "vanilla-mobile-nixos",
+    "rev": "37e519c19e2a541796e05514803d4bbef05027b7",
+    "narHash": "sha256-f0Y5ZYauBUE9VSnWbZRfWdRhLKmnIJSJQjBAKTCn2wc=",
+    "lastModified": 1794257150,
+    "public": true
   },
   "ncro": {
     "type": "github",
