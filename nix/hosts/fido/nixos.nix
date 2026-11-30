@@ -21,6 +21,7 @@
       vanilla-mobile = {
         device.oneplus-enchilada.enable = true;
         cache.enable = false;
+        installer.enable = true;
       };
       nixpkgs = {
         config.allowUnfreePackages = [
@@ -33,18 +34,13 @@
         cores = 4;
         http-connections = 30;
         max-jobs = 1;
-        secret-key-files = [config.security.nix-secrets.secrets."nix-cache-key".path];
       };
       programs = {
-        iio-hyprland.enable = true;
         nh.flake = "/persistent/dotfiles";
         steam.enable = false;
       };
       security.nix-secrets = {
-        identityPaths = [
-          "/persistent/nix-keys/age-identity.txt"
-          "/persistent/nix-keys/yubikey-age.txt"
-        ];
+        enable = lib.mkForce false;
         storagePath = "/persistent/secrets";
       };
       # skip login
@@ -72,11 +68,8 @@
           }"
         ];
       };
+      services.flatpak.enable = lib.mkForce false;
       time.timeZone = "Europe/Amsterdam";
-      users = {
-        mutableUsers = false;
-        users.clementine.hashedPasswordFile = config.security.nix-secrets.secrets."clementine/linux".path;
-      };
     }
   );
 }

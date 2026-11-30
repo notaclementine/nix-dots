@@ -1,13 +1,9 @@
 {self, ...}: {
-  flake.nixosModules.fido-hjem = {pkgs, ...}: {
-    hjem.users.clementine = {
+  flake.nixosModules.fido-hjem = {
+    hjem.users.nixos = {
       imports = with self.hjemNixosModules; [
-        fido-hyprland
+        headless
       ];
-      packages = with pkgs; [
-        plezy
-      ];
-      theme.wallpaper = "frieren-01.png";
     };
   };
 }
