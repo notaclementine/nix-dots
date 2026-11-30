@@ -34,13 +34,10 @@
         environment.sessionVariables = {
           HYPRCURSOR_SIZE = "24";
           HYPRCURSOR_THEME = "rose-pine-hyprcursor";
-          XCURSOR_SIZE = "24";
-          XCURSOR_THEME = "BreezeX-RosePine-Linux";
         };
         packages = with pkgs; [
           hyprpicker
           hyprshot
-          rose-pine-cursor
           rose-pine-hyprcursor
           xrandr
         ];

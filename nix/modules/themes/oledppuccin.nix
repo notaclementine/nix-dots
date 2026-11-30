@@ -28,11 +28,6 @@
       pkgs,
       ...
     }: let
-      gtkTheme = pkgs.magnetic-catppuccin-gtk.override {
-        accent = ["mauve"];
-        shade = "dark";
-        tweaks = ["black"];
-      };
       qtTheme = ''
          [Appearance]
         color_scheme_path=${theme}qt.conf
@@ -47,30 +42,21 @@
       environment.sessionVariables = {
         BEER_CONFIG = "${config.xdg.config.directory}/beer/beer.toml:${theme}beer.toml";
       };
-      packages = [gtkTheme];
+      rum.misc.gtk = {
+        packages = [
+          (pkgs.magnetic-catppuccin-gtk.override {
+            accent = ["mauve"];
+            shade = "dark";
+            tweaks = ["black"];
+          })
+        ];
+        settings = {
+          theme-name = "Catppuccin-GTK-Mauve-Dark-BK";
+          application-prefer-dark-theme = 1;
+        };
+      };
       xdg = {
         config.files = {
-          "gtk-4.0/assets".source = "${gtkTheme}/share/themes/Catppuccin-GTK-Mauve-Dark-BK/gtk-4.0/assets";
-          "gtk-4.0/gtk.css".source = "${gtkTheme}/share/themes/Catppuccin-GTK-Mauve-Dark-BK/gtk-4.0/gtk.css";
-          "gtk-4.0/gtk-dark.css".source = "${gtkTheme}/share/themes/Catppuccin-GTK-Mauve-Dark-BK/gtk-4.0/gtk-dark.css";
-          "gtk-3.0/settings.ini".text = ''
-            [Settings]
-            gtk-theme-name=Catppuccin-GTK-Mauve-Dark-BK
-            gtk-icon-theme-name=Adwaita
-            gtk-font-name=Atkinson Hyperlegible Next 12
-            gtk-cursor-theme-name=BreezeX-RosePine-Linux
-            gtk-cursor-theme-size=24
-            gtk-application-prefer-dark-theme=1
-          '';
-          "gtk-4.0/settings.ini".text = ''
-            [Settings]
-            gtk-theme-name=Catppuccin-GTK-Mauve-Dark-BK
-            gtk-icon-theme-name=Adwaita
-            gtk-font-name=Atkinson Hyperlegible Next 12
-            gtk-cursor-theme-name=BreezeX-RosePine-Linux
-            gtk-cursor-theme-size=24
-            gtk-application-prefer-dark-theme=1
-          '';
           "jolt/config.toml" = {
             generator = (pkgs.formats.toml {}).generate "config.toml";
             value = {
