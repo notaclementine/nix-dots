@@ -10,7 +10,8 @@
       (chromium.override {enableWideVine = true;})
       eduvpn-client
       jetbrains.idea
-      jetbrains.rider
+      # has cve
+      # jetbrains.rider
       libreoffice
       obsidian
       prismlauncher
