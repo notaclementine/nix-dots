@@ -26,13 +26,6 @@
       binds.whichKey.enable = true;
       clipboard.providers.wl-copy.enable = true;
       extraPlugins = {
-        kitty-scrollback = {
-          package = pkgs.vimPlugins.kitty-scrollback-nvim;
-          setup = ''
-            require('kitty-scrollback').setup({
-            })
-          '';
-        };
         smear-cursor = {
           package = pkgs.vimPlugins.smear-cursor-nvim;
 

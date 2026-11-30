@@ -115,13 +115,13 @@
         "x-scheme-handler/about" = "firefox.desktop";
         "x-scheme-handler/http" = "firefox.desktop";
         "x-scheme-handler/https" = "firefox.desktop";
-        "x-scheme-handler/terminal" = "kitty.desktop";
+        "x-scheme-handler/terminal" = "beer.desktop";
         "x-scheme-handler/unknown" = "firefox.desktop";
       };
       terminal-exec = {
         enable = true;
         settings.default = [
-          "kitty.desktop"
+          "beer.desktop"
         ];
       };
     };

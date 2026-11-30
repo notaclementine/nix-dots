@@ -99,16 +99,6 @@
                 merge-editor = ":builtin";
                 show-cryptographic-signatures = true;
               };
-              merge-tools = {
-                kitty-diff = {
-                  program = "kitten";
-                  diff-args = [
-                    "diff"
-                    "$left"
-                    "$right"
-                  ];
-                };
-              };
               revsets = {
                 git-sign-on-push = "~signed() & mine()";
               };

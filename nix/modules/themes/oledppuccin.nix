@@ -3,7 +3,6 @@
     theme = self + "/not-nix/themes/oledppuccin/";
   in {
     hjemCommonModules.oledppuccin = {
-      rum.programs.kitty.settings.include = "oledppuccin.conf";
       xdg.config.files = {
         "bat/config".text = "--theme='oledppuccin'";
         "bat/themes/oledppuccin.tmTheme".source = theme + "bat.tmTheme";
@@ -12,8 +11,6 @@
           fish_config theme choose oledppuccin
         '';
         "fish/themes/oledppuccin.theme".source = theme + "fish.theme";
-        "kitty/diff.conf".source = theme + "kitty/diff.conf";
-        "kitty/oledppuccin.conf".source = theme + "kitty/oledppuccin.conf";
       };
     };
     hjemDarwinModules.oledppuccin = {config, ...}: {
@@ -23,11 +20,7 @@
       ];
       environment.sessionVariables.EZA_CONFIG_DIR = "${config.xdg.config.directory}/eza";
     };
-    hjemNixosModules.oledppuccin = {
-      config,
-      pkgs,
-      ...
-    }: let
+    hjemNixosModules.oledppuccin = {pkgs, ...}: let
       qtTheme = ''
          [Appearance]
         color_scheme_path=${theme}qt.conf
@@ -39,9 +32,6 @@
         hjemCommonModules.oledppuccin
         hjemNixosModules.themes-shared
       ];
-      environment.sessionVariables = {
-        BEER_CONFIG = "${config.xdg.config.directory}/beer/beer.toml:${theme}beer.toml";
-      };
       rum.misc.gtk = {
         packages = [
           (pkgs.magnetic-catppuccin-gtk.override {
@@ -57,6 +47,7 @@
       };
       xdg = {
         config.files = {
+          "beer/beer.d/oledppuccin.toml".source = theme + "beer.toml";
           "jolt/config.toml" = {
             generator = (pkgs.formats.toml {}).generate "config.toml";
             value = {
