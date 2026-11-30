@@ -11,7 +11,11 @@
           vesktop
         ];
       };
-      clementine-headless = {pkgs, ...}: {
+      clementine-headless = {
+        pkgs,
+        osConfig,
+        ...
+      }: {
         environment.sessionVariables.EDITOR = "nvim";
         files = {
           ".ssh/config" = {
@@ -56,6 +60,9 @@
           };
         };
         xdg.config.files = {
+          "jj/allowed-signers".text = ''
+            git@econnah.uk sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIILd7radoI+ZnYz/NKDVLBDH8zFdq6r2I/gP0HuZGs0gAAAABHNzaDo=
+          '';
           "jj/config.toml" = {
             generator = (pkgs.formats.toml {}).generate "config.toml";
             value = {
@@ -75,7 +82,10 @@
               signing = {
                 backend = "ssh";
                 key = "~/.ssh/id_ed25519_sk_rk.pub";
-                sign-all = false;
+                behavior = "drop";
+                backends.ssh = {
+                  allowed-signers = "~/.config/jj/allowed-signers";
+                };
               };
               template-aliases = {
                 "format_short_signature(signature)" = ''
@@ -87,6 +97,7 @@
                 diff-editor = ":builtin";
                 editor = "nvim";
                 merge-editor = ":builtin";
+                show-cryptographic-signatures = true;
               };
               merge-tools = {
                 kitty-diff = {
