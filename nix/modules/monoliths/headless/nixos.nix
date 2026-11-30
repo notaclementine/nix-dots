@@ -123,6 +123,7 @@
               "cookie"
               "daiya"
               "escapepod3"
+              "fido"
               "lena"
               "murtle"
               "shin"
@@ -133,6 +134,7 @@
             cookie = "age17tdwsudlll0ykq4xlhpm758nlawnzt43kcefp6af3vkaczperahsqslydt";
             daiya = "age1nur5twlqsdmlqtjwa2809rpj4wtj9hufayuahy4a8r6ayxfk435q25ufcj";
             escapepod3 = "age1vfznp3e6xn0cr2mef2dpd2ml8egp3dx67t80ah4ggdmm5z33ncjqfu55r3";
+            fido = "age1m49edxct52q3dw8cx0x44kp9lkgvqd8kdj9wuwrpfugqqegglyks9tf6nk";
             lena = "age1xpg656d826awgldew9svunr9r4r8rdmf8fz7zgjlgmpd809q5flsavsmkd";
             murtle = "age1eqm8wgfpc8aawaxardpypg5gcdluavplfy7gn2qp9tefwauezs2sd69wvl";
             shin = "age1vx67nthmpprcv7mws3rvp6wtqe23td8rkxvexhvay0gvsqse0saqquv2fe";

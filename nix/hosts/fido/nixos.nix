@@ -1,0 +1,96 @@
+{
+  moduleWithSystem,
+  self,
+  ...
+}: {
+  flake.nixosModules.fido-config = moduleWithSystem (
+    {self', ...}: {
+      config,
+      lib,
+      modulesPath,
+      ...
+    }: {
+      imports = [
+        (modulesPath + "/installer/scan/not-detected.nix")
+        self.nixosModules.imperm-btrfs-luks-mobile
+      ];
+      boot.loader = {
+        systemd-boot.enable = lib.mkForce false;
+        limine = {
+          resolution = "1080x2280x32";
+          style.interface.resolution = "1080x2280";
+        };
+      };
+      environment = {
+        etc."machine-id".text = "4d496f629fb84b19b5bb165a1ad52469\n";
+        systemPackages = [self'.packages.nvim-qwerty];
+      };
+      vanilla-mobile = {
+        device.oneplus-enchilada.enable = true;
+        cache.enable = false;
+      };
+      nixpkgs = {
+        config.allowUnfreePackages = [
+          "oneplus-sdm845-firmware"
+        ];
+        hostPlatform = lib.mkDefault "aarch64-linux";
+      };
+      networking.hostName = "fido";
+      nix.settings = {
+        cores = 4;
+        http-connections = 30;
+        max-jobs = 1;
+        secret-key-files = [config.security.nix-secrets.secrets."nix-cache-key".path];
+      };
+      programs = {
+        iio-hyprland.enable = true;
+        nh.flake = "/persistent/dotfiles";
+        steam.enable = false;
+      };
+      security.nix-secrets = {
+        identityPaths = [
+          "/persistent/nix-keys/age-identity.txt"
+          "/persistent/nix-keys/yubikey-age.txt"
+        ];
+        storagePath = "/persistent/secrets";
+      };
+      # skip login
+      services = {
+        bootvine.enable = lib.mkForce false;
+        greetd.settings.initial_session = {
+          command = "uwsm start default";
+          user = "clementine";
+        };
+      };
+      systemd = {
+        /*
+        # uh gotta double check this is right
+        network.networks."30-wwan" = {
+          matchConfig.Name = "rmnet_ipa0 qmapmux*";
+          # mobileNetworkConfig.APN = "";
+          networkConfig = {
+            IPv6AcceptRA = false;
+            LinkLocalAddressing = "no";
+            LLDP = false;
+          };
+          linkConfig.RequiredForOnline = "no";
+        };
+        */
+        /*
+        tmpfiles.rules = [
+          "L+ /var/lib/iwd/eduroam.8021x - - - - ${
+            config.security.nix-secrets.secrets."clementine/wifi/eduroam".path
+          }"
+        ];
+        */
+      };
+      networking.firewall.trustedInterfaces = ["usb0"];
+      services.flatpak.enable = lib.mkForce false;
+      time.timeZone = "Europe/Amsterdam";
+      users = {
+        mutableUsers = false;
+        users.clementine.hashedPasswordFile = config.security.nix-secrets.secrets."clementine/linux".path;
+      };
+    }
+  );
+}

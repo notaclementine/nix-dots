@@ -12,8 +12,10 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "hjem": "github:feel-co/hjem",
     "hjem-rum": "github:snugnug/hjem-rum",
+    "hyprgrass": "github:horriblename/hyprgrass",
     "hyprland": "github:hyprwm/hyprland",
     "lix": "git+https://git.lix.systems/lix-project/lix",
+    "mobile": "github:vanilla-mobile-nixos/vanilla-mobile-nixos",
     "ncro": "github:manic-systems/ncro",
     "nh": "github:nix-community/nh",
     "nix-secrets": "github:unnamed-systems/nix-secrets",
@@ -149,6 +151,15 @@
     "lastModified": 1796063107,
     "public": true
   },
+  "hyprgrass": {
+    "type": "github",
+    "owner": "horriblename",
+    "repo": "hyprgrass",
+    "rev": "74650ab8d552c3bd65ff8ae6358e673e913efdeb",
+    "narHash": "sha256-VYGX0vRFSogDZRH4/RjfCfWrgT4pCNUuYlCtf9lzirk=",
+    "lastModified": 1796208701,
+    "public": true
+  },
   "hyprland": {
     "type": "github",
     "owner": "hyprwm",
@@ -165,6 +176,15 @@
     "rev": "011a292bda9a02d44433b0d85fd570453f865173",
     "narHash": "sha256-ygO+NNgDeafKrdfR9ONvYI60gMzwyKR3m+JhKa2TUpE=",
     "lastModified": 1796137678
+  },
+  "mobile": {
+    "type": "github",
+    "owner": "vanilla-mobile-nixos",
+    "repo": "vanilla-mobile-nixos",
+    "rev": "37e519c19e2a541796e05514803d4bbef05027b7",
+    "narHash": "sha256-f0Y5ZYauBUE9VSnWbZRfWdRhLKmnIJSJQjBAKTCn2wc=",
+    "lastModified": 1794257150,
+    "public": true
   },
   "ncro": {
     "type": "github",
@@ -216,7 +236,20 @@
     "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst?lastModified=1796087880&rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
     "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
     "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
-    "lastModified": 1796087880
+    "lastModified": 1796087880,
+    "patched": {
+      "path": "/nix/store/yb40k9cyrxmig6g4n6xvzpznkf9xq2wf-source",
+      "narHash": "sha256-3unmBe8s3eF0+cUdqK3Gs+57cyHp3K39/3FbboozSVQ=",
+      "lastModified": 1796087880,
+      "patches": [
+        {
+          "source": "patches/nixpkgs/597007.patch",
+          "file": "patches/nixpkgs/597007.patch",
+          "sha256": "9adff1145de877d5dc28d4166b9eada571c3063ee3d72ef96cb5f29a2ea15ba2"
+        }
+      ],
+      "diff": "9806c368a28e4fbdf7e9f475b3a840d6b1eb13972f8c790110b6f0d1af3dc802"
+    }
   },
   "nvf": {
     "type": "github",
@@ -256,9 +289,9 @@
     "type": "github",
     "owner": "notaclementine",
     "repo": "secrets",
-    "rev": "45e25a8d77ab33758fe7aaa50c88ff9be414df88",
-    "narHash": "sha256-2fDJRDjNlTYAuzCZd/McKCGUyLUJ5c+U9/XGOJCEiDs=",
-    "lastModified": 1795311126,
+    "rev": "e6f365beeb1103e5a0dae421c5ffcd3c53f3457a",
+    "narHash": "sha256-ZnCuXJ2p1sZbu5iVWuwFClrGXL8hX7z/iZAGTqTceQs=",
+    "lastModified": 1796359108,
     "archive": null,
     "signedBy": {
       "signer": "clementine",
