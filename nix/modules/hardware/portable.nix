@@ -18,7 +18,14 @@
       system.nixos-core.persistence.stores."/persistent".directories = [
         "/var/lib/bluetooth"
       ];
-      services.power-profiles-daemon.enable = true;
+      services = {
+        #power-profiles-daemon.enable = true;
+        upower.enable = true;
+      };
+      systemd.targets = {
+        sleep.enable = false;
+        suspend.enable = false;
+      };
     };
 
     laptops = {lib, ...}: {

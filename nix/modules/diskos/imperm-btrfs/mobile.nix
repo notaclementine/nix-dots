@@ -105,6 +105,14 @@
       };
     };
     vanilla-mobile.disko.enable = true;
-    boot.initrd.unl0kr.enable = true;
+    boot = {
+      kernelParams = ["quiet" "loglevel=3"];
+      initrd.unl0kr = {
+        enable = true;
+        settings = {
+          general.backend = "drm";
+        };
+      };
+    };
   };
 }
