@@ -45,7 +45,23 @@
           limine.efiInstallAsRemovable = true;
         };
       };
-      services.tlp.enable = false;
+      system.nixos-core.persistence.stores."/persistent".directories = [
+        "/var/cache/swclock-offset"
+      ];
+      systemd = {
+        user.services.usb-moded-notify.enable = lib.mkForce false;
+        services = {
+          hexagonrpcd-sdsp.serviceConfig = {
+            StandardOutput = "null";
+            StandardError = "null";
+          };
+          swclock-offset-boot.after = ["local-fs.target"];
+        };
+      };
+      vanilla-mobile.powerManagement = {
+        enable = false;
+        sleepInhibitors.enableDefault = false;
+      };
     };
   };
 }

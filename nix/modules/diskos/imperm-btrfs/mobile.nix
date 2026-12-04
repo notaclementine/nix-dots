@@ -106,11 +106,17 @@
     };
     vanilla-mobile.disko.enable = true;
     boot = {
-      kernelParams = ["quiet" "loglevel=3"];
-      initrd.unl0kr = {
-        enable = true;
-        settings = {
-          general.backend = "drm";
+      consoleLogLevel = 2;
+      kernelParams = ["quiet"];
+
+      initrd = {
+        systemd = {
+          paths.systemd-ask-password-console.enable = false;
+          services.systemd-ask-password-console.enable = false;
+        };
+        unl0kr = {
+          enable = true;
+          settings.general.backend = "drm";
         };
       };
     };

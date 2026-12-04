@@ -132,8 +132,7 @@ url = "github:unnamed-systems/nix-secrets"
 [inputs.sable]
 url = "git+https://git.sable.moe/SableClient/sable-next"
 [inputs.mobile]
-url            = "github:vanilla-mobile-nixos/vanilla-mobile-nixos"
-exclude_follow = ["nixpkgs"]
+url = "github:vanilla-mobile-nixos/vanilla-mobile-nixos"
 [inputs.vicinae]
 url = "github:vicinaehq/vicinae"
 [inputs.wsl]
