@@ -41,6 +41,10 @@
         ];
         storagePath = "/persistent/secrets";
       };
+      services.greetd.settings.initial_session = {
+        command = "uwsm start default";
+        user = "clementine";
+      };
       systemd.tmpfiles.rules = [
         "L+ /var/lib/iwd/eduroam.8021x - - - - ${
           config.security.nix-secrets.secrets."clementine/wifi/eduroam".path
