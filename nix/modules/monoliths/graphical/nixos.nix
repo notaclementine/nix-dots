@@ -94,6 +94,7 @@
       playerctld.enable = true;
       stash-clipboard.enable = true;
     };
+    systemd.network.wait-online.enable = false;
     virtualisation = {
       vmVariant = {
         boot.kernelParams = ["video=2560x1440@240"];

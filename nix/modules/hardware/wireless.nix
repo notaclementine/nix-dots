@@ -18,17 +18,9 @@
       };
     };
 
-    systemd.network = {
-      networks."20-wireless" = {
-        matchConfig.Type = "wlan";
-        networkConfig = {
-          DHCP = "no";
-          IPv6AcceptRA = false;
-          KeepConfiguration = "yes";
-        };
-        linkConfig.RequiredForOnline = "routable";
-      };
-      wait-online.anyInterface = true;
+    systemd.network.networks."10-unmanaged-wlan" = {
+      matchConfig.Type = "wlan";
+      linkConfig.Unmanaged = "yes";
     };
 
     system.nixos-core.persistence.stores."/persistent".directories = [
