@@ -13,6 +13,7 @@
         lib.types.enum [
           "animations"
           "keybinds"
+          "layout"
           "rules"
           "settings"
         ]

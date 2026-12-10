@@ -59,6 +59,7 @@
     presets.hyprland = [
       "animations"
       "keybinds"
+      "layout"
       "rules"
       "settings"
     ];
