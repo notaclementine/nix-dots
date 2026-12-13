@@ -41,9 +41,12 @@
         ];
         storagePath = "/persistent/secrets";
       };
-      services.greetd.settings.initial_session = {
-        command = "uwsm start default";
-        user = "clementine";
+      services = {
+        greetd.settings.initial_session = {
+          command = "uwsm start default";
+          user = "clementine";
+        };
+        kmscon.config.font-size = 28;
       };
       systemd.tmpfiles.rules = [
         "L+ /var/lib/iwd/eduroam.8021x - - - - ${

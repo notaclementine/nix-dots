@@ -33,7 +33,7 @@
       atkinson-hyperlegible-next
       liberation_ttf
       merriweather
-      nerd-fonts.jetbrains-mono
+      nerd-fonts.atkynson-mono
       noto-fonts
       noto-fonts-cjk-sans
       noto-fonts-color-emoji

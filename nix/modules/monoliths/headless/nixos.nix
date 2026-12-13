@@ -11,8 +11,12 @@
       pkgs,
       ...
     }: {
-      disabledModules = ["programs/tack.nix"];
+      disabledModules = [
+        "programs/tack.nix"
+        "services/bootvine.nix"
+      ];
       imports = [
+        inputs.bootvine.nixosModules.default
         inputs.cade.nixosModules.default
         inputs.hjem.nixosModules.default
         inputs.nix-secrets.nixosModules.default
@@ -47,7 +51,7 @@
           enable = true;
           defaultFonts = {
             emoji = ["Noto Color Emoji"];
-            monospace = ["Atkinson Hyperlegible Mono"];
+            monospace = ["AtkynsonMono Nerd Font Mono"];
             sansSerif = ["Atkinson Hyperlegible Next"];
             serif = ["Merriweather"];
           };

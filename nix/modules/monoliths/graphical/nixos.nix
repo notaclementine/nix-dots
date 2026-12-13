@@ -84,6 +84,10 @@
           command = "${lib.getExe pkgs.tuigreet}";
         };
       };
+      kmscon = {
+        enable = true;
+        useXkbConfig = true;
+      };
       libinput.enable = true;
       oo7.enable = true;
       pipewire = {
