@@ -1,14 +1,17 @@
-{inputs, ...}: {
-  flake.commonModules.headless = {
+{
+  inputs,
+  moduleWithSystem,
+  ...
+}: {
+  flake.commonModules.headless = moduleWithSystem ({inputs', ...}: {
     lib,
     pkgs,
     ...
-  }: let
-    inherit (pkgs.stdenv.hostPlatform) system;
-  in {
+  }: {
     environment.systemPackages = with pkgs; [
-      inputs.dix.packages.${system}.default
-      inputs.rom.packages.${system}.default
+      inputs'.dix.packages.default
+      inputs'.nib.packages.default
+      inputs'.rom.packages.default
       age-plugin-fido2-hmac
       alejandra
       atool
@@ -71,5 +74,5 @@
       };
     };
     services.tailscale.enable = true;
-  };
+  });
 }

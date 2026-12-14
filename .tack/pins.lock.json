@@ -16,6 +16,7 @@
     "lix": "git+https://git.lix.systems/lix-project/lix",
     "ncro": "github:manic-systems/ncro",
     "nh": "github:nix-community/nh",
+    "nib": "github:manic-systems/nib",
     "nix-secrets": "github:unnamed-systems/nix-secrets",
     "nixdg-ninja": "github:NotAShelf/nixdg-ninja",
     "nixos-core": "github:manic-systems/nixos-core",
@@ -118,9 +119,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "c0e82cad53833b053f4e1ec2c596cb3b18f00cbf",
-    "narHash": "sha256-I4XtLHtuQa4roY8uky/9PqPSpm5sqt6uWkmY5eRxzN0=",
-    "lastModified": 1795540720
+    "rev": "2d8b7ddf13dbde7c672784fb3dc9dce9f7adf9a7",
+    "narHash": "sha256-0ncpjIJXktcXMzmo7vffIra7C3X6xG5gl9mcfq9o7Yk=",
+    "lastModified": 1797112326
   },
   "flake-parts": {
     "type": "github",
@@ -184,6 +185,15 @@
     "lastModified": 1795902528,
     "public": true
   },
+  "nib": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "nib",
+    "rev": "64c0075583f5b2e5a45c5ba24570aae7269a2730",
+    "narHash": "sha256-4h/hqOiyc41UDd6sq98HQt+FltRmWeg1BwUtS0YKaKs=",
+    "lastModified": 1797947673,
+    "public": true
+  },
   "nix-secrets": {
     "type": "github",
     "owner": "unnamed-systems",
@@ -240,9 +250,9 @@
     "type": "github",
     "owner": "rust-lang",
     "repo": "rust-analyzer",
-    "rev": "9c74e78e01d7cd31663f4ecf71e65b1cc4b9ccb8",
-    "narHash": "sha256-dQs68Zn+7G1CX+Z40TmtPCIfw3fpfYEuZ90EqiZWIaE=",
-    "lastModified": 1795455634
+    "rev": "271bcc0ad9d89541511fbd9288e8a613b53bafc5",
+    "narHash": "sha256-BbR8+M4xH/fu1OZJQW9wHql+CHuAbvLMK/ha11Y3keE=",
+    "lastModified": 1796950381
   },
   "sable": {
     "type": "git",

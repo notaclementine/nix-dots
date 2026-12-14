@@ -1,5 +1,5 @@
-{
-  flake.nvfModules.defaults = {
+{moduleWithSystem, ...}: {
+  flake.nvfModules.defaults = moduleWithSystem ({inputs', ...}: {
     pkgs,
     lib,
     ...
@@ -79,7 +79,9 @@
         markdown.enable = true;
         nix = {
           enable = true;
+          extraDiagnostics.types = ["statix"];
           format.type = ["alejandra" "injected"];
+          lsp.servers = lib.mkForce [];
         };
         python.enable = true;
         rust.enable = true;
@@ -91,6 +93,12 @@
         formatOnSave = true;
         lightbulb.enable = true;
         trouble.enable = true;
+        servers.nib = {
+          enable = true;
+          cmd = [(lib.getExe' inputs'.nib.packages.default "nib") "lsp"];
+          filetypes = ["nix"];
+          root_markers = ["nib.toml" "flake.nix" ".git"];
+        };
       };
       preventJunkFiles = true;
       searchCase = "smart";
@@ -112,5 +120,5 @@
       viAlias = true;
       vimAlias = true;
     };
-  };
+  });
 }
