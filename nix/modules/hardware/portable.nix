@@ -55,10 +55,6 @@
             StandardOutput = "null";
             StandardError = "null";
           };
-          rmtfs.before = [
-            "iwd.service"
-            "systemd-networkd.service"
-          ];
           swclock-offset-boot.after = ["local-fs.target"];
         };
       };

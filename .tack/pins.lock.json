@@ -15,7 +15,7 @@
     "hyprgrass": "github:horriblename/hyprgrass",
     "hyprland": "github:hyprwm/hyprland",
     "lix": "git+https://git.lix.systems/lix-project/lix",
-    "mobile": "github:vanilla-mobile-nixos/vanilla-mobile-nixos",
+    "mobile": "github:notaclementine/vanilla-mobile-nixos",
     "ncro": "github:manic-systems/ncro",
     "nh": "github:nix-community/nh",
     "nib": "github:manic-systems/nib",
@@ -180,11 +180,11 @@
   },
   "mobile": {
     "type": "github",
-    "owner": "vanilla-mobile-nixos",
+    "owner": "notaclementine",
     "repo": "vanilla-mobile-nixos",
-    "rev": "ef8d603afa8f67753ae9ec34028f8a806d696d00",
-    "narHash": "sha256-3YkZtck4r1rDfzhWsmecKEJCNc58VoT3rlem2pfX85I=",
-    "lastModified": 1796706282,
+    "rev": "0a7c5dd7ebfe74b630f7507b43fd7d2f51da0ea9",
+    "narHash": "sha256-Nuzx+rxWD8KHirGtBoyJ0lStVc0rdNwBdMAN9teZi0E=",
+    "lastModified": 1798302283,
     "public": true
   },
   "ncro": {
