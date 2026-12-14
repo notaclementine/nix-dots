@@ -6,7 +6,7 @@
           neededForUsers = true;
           recipients = [
             "daiya"
-            "lena"
+            "kaie"
             "shin"
             "yubikey"
           ];
@@ -19,7 +19,7 @@
           group = "clementine";
           owner = "clementine";
           recipients = [
-            "lena"
+            "kaie"
             "shin"
             "yubikey"
           ];
@@ -27,7 +27,7 @@
       };
     };
     clementine-eduroam = {
-      security.nix-secrets.secrets."clementine/wifi/eduroam".recipients = ["lena" "yubikey"];
+      security.nix-secrets.secrets."clementine/wifi/eduroam".recipients = ["kaie" "yubikey"];
     };
   };
 }

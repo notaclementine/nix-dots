@@ -1,8 +1,8 @@
 {self, ...}: {
-  flake.nixosModules.lena-hjem = {pkgs, ...}: {
+  flake.nixosModules.kaie-hjem = {pkgs, ...}: {
     hjem.users.clementine = {
       imports = with self.hjemNixosModules; [
-        lena-hyprland
+        kaie-hyprland
         modprobed-db
       ];
       packages = with pkgs; [

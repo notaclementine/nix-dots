@@ -1,10 +1,6 @@
 {moduleWithSystem, ...}: {
-  flake.nixosModules.lena-config = moduleWithSystem (
-    {self', ...}: {
-      config,
-      pkgs,
-      ...
-    }: {
+  flake.nixosModules.kaie-config = moduleWithSystem (
+    {self', ...}: {config, ...}: {
       boot = {
         binfmt.emulatedSystems = ["x86_64-linux"];
         extraModprobeConfig = "options hid_apple iso_layout=0";
@@ -21,7 +17,7 @@
       };
       environment.systemPackages = [self'.packages.nvim-qwerty];
       hardware.sensor.iio.enable = true;
-      networking.hostName = "lena";
+      networking.hostName = "kaie";
       nix.settings = {
         cores = 4;
         http-connections = 30;
