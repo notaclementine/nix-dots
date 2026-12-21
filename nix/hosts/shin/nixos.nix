@@ -53,22 +53,12 @@
         ];
         storagePath = "/persistent/secrets";
       };
-      services = {
-        circus-agent = {
-          settings.agent = {
-            name = "shin";
-            systems = ["x86_64-linux"];
-            max_jobs = 4;
-            speed_factor = 4.0;
-          };
-        };
-        pipewire.extraConfig.pipewire."92-custom-quantum" = {
-          "context.properties" = {
-            "default.clock.max-quantum" = 8192;
-            "default.clock.min-quantum" = 512;
-            "default.clock.quantum" = 512;
-            "default.clock.rate" = 48000;
-          };
+      services.circus-agent = {
+        settings.agent = {
+          name = "shin";
+          systems = ["x86_64-linux"];
+          max_jobs = 4;
+          speed_factor = 4.0;
         };
       };
       time.timeZone = "Europe/Amsterdam";

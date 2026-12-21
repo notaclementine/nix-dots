@@ -9,6 +9,40 @@
       hjem.users.clementine.imports = [self.hjemNixosModules.clementine-graphical];
       services = {
         pcscd.enable = true;
+        pipewire = {
+          extraConfig = {
+            pipewire."92-low-latency" = {
+              "context.properties" = {
+                "default.clock.rate" = 48000;
+                "default.clock.min-quantum" = 128;
+                "default.clock.quantum" = 512;
+                "default.clock.max-quantum" = 2048;
+              };
+            };
+            pipewire-pulse."92-low-latency" = {
+              "pulse.properties" = {
+                "pulse.min.req" = "128/48000";
+                "pulse.default.req" = "512/48000";
+                "pulse.min.quantum" = "128/48000";
+              };
+            };
+          };
+          wireplumber.extraConfig."50-fiio-ka15" = {
+            "monitor.alsa.rules" = [
+              {
+                matches = [
+                  {
+                    "node.name" = "~^alsa_output\\.usb-FIIO_FIIO_KA15.*";
+                  }
+                ];
+                actions."update-props" = {
+                  "priority.session" = 2000;
+                  "session.suspend-timeout-seconds" = 0;
+                };
+              }
+            ];
+          };
+        };
         udev = {
           /*
           first 3 rules are for the fiio dac
