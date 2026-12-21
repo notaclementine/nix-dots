@@ -9,9 +9,19 @@
       hjem.users.clementine.imports = [self.hjemNixosModules.clementine-graphical];
       services = {
         pcscd.enable = true;
-        udev.packages = with pkgs; [
-          yubikey-personalization
-        ];
+        udev = {
+          /*
+          first 3 rules are for the fiio dac
+          */
+          extraRules = ''
+            KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2972", ATTRS{idProduct}=="0104", MODE="0600", OWNER="clementine"
+            KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0666", ATTRS{idProduct}=="0888", MODE="0600", OWNER="clementine"
+            SUBSYSTEM=="usb", ATTR{idVendor}=="0666", ATTR{idProduct}=="0888", MODE="0600", OWNER="clementine"
+          '';
+          packages = with pkgs; [
+            yubikey-personalization
+          ];
+        };
       };
     };
     clementine-headless = {
