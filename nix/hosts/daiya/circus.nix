@@ -135,15 +135,6 @@
       };
     };
 
-    systemd.services = {
-      circus-server = {
-        serviceConfig.LimitNOFILE = 65536;
-      };
-      circus-queue-runner = {
-        serviceConfig.LimitNOFILE = 65536;
-      };
-    };
-
     users = {
       users.circus.uid = 998;
       groups = {
