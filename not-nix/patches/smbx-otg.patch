@@ -1,0 +1,74 @@
+From 897b131b6db97e8f62ec731f4251705db4220eb0 Mon Sep 17 00:00:00 2001
+From: Clementine <git@econnah.uk>
+Date: Tue, 22 Dec 2026 13:15:19 +0000
+Subject: [PATCH] power: supply: qcom_smbx: HACK: force host role and enable
+ VBUS on smb2
+
+Experimental. Forces a downstream facing Type-C role and turns on the
+OTG boost using the downstream (smb-lib.c) register sequence, so USB
+devices can be powered. This stops the port from charging the phone.
+---
+ drivers/power/supply/qcom_smbx.c | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom_smbx.c
+index 9386adf..9215732 100644
+--- a/drivers/power/supply/qcom_smbx.c
++++ b/drivers/power/supply/qcom_smbx.c
+@@ -77,9 +77,15 @@ enum smb_generation {
+ #define SMB5_CHARGE_RCHG_SOC_THRESHOLD_CFG_REG		0x7D
+ #define SMB5_CHARGE_RCHG_SOC_THRESHOLD_CFG_MASK		GENMASK(7, 0)
+ 
++#define CMD_OTG						0x140
++#define OTG_EN_BIT					BIT(0)
++
+ #define OTG_CFG						0x153
+ #define OTG_EN_SRC_CFG_BIT				BIT(1)
+ 
++#define OTG_ENG_OTG_CFG					0x1C0
++#define ENG_BUCKBOOST_HALT1_8_MODE_BIT			BIT(0)
++
+ #define APSD_STATUS					0x307
+ #define APSD_DTC_STATUS_DONE_BIT			BIT(0)
+ 
+@@ -121,6 +127,7 @@ enum smb_generation {
+ #define SMB2_VCONN_EN_SRC_BIT				BIT(4)
+ #define VCONN_EN_VALUE_BIT				BIT(3)
+ #define TYPEC_POWER_ROLE_CMD_MASK			GENMASK(2, 0)
++#define DFP_EN_CMD_BIT					BIT(1)
+ #define SMB5_EN_SNK_ONLY_BIT				BIT(1)
+ 
+ #define USBIN_CURRENT_LIMIT_CFG				0x370
+@@ -809,13 +816,14 @@ static const struct smb_init_register smb5_init_seq[] = {
+ /* Init sequence derived from vendor downstream driver */
+ static const struct smb_init_register smb2_init_seq[] = {
+ 	/*
+-	 * By default configure us as an upstream facing port
+-	 * FIXME: This will be handled by the type-c driver
++	 * HACK: force a downstream facing port (host) and always source VBUS.
++	 * This disables charging over USB. Proper role switching and a VBUS
++	 * regulator are still needed, see the FIXME this replaces.
+ 	 */
+ 	{ .addr = TYPE_C_INTRPT_ENB_SOFTWARE_CTRL,
+ 	  .mask = TYPEC_POWER_ROLE_CMD_MASK | SMB2_VCONN_EN_SRC_BIT |
+ 		  VCONN_EN_VALUE_BIT,
+-	  .val = SMB2_VCONN_EN_SRC_BIT },
++	  .val = SMB2_VCONN_EN_SRC_BIT | DFP_EN_CMD_BIT },
+ 	/*
+ 	 * Disable Type-C factory mode and stay in Attached.SRC state when VCONN
+ 	 * over-current happens
+@@ -825,6 +833,11 @@ static const struct smb_init_register smb2_init_seq[] = {
+ 	  .val = 0 },
+ 	/* Configure VBUS for software control */
+ 	{ .addr = OTG_CFG, .mask = OTG_EN_SRC_CFG_BIT, .val = 0 },
++	/* HACK: enable the VBUS boost, same sequence as the downstream driver */
++	{ .addr = OTG_ENG_OTG_CFG,
++	  .mask = ENG_BUCKBOOST_HALT1_8_MODE_BIT,
++	  .val = ENG_BUCKBOOST_HALT1_8_MODE_BIT },
++	{ .addr = CMD_OTG, .mask = OTG_EN_BIT, .val = OTG_EN_BIT },
+ 	/*
+ 	 * Use VBAT to determine the recharge threshold when battery is full
+ 	 * rather than the state of charge.
+-- 
+2.43.0
+

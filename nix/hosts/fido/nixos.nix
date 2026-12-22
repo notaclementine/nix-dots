@@ -109,6 +109,45 @@
         mutableUsers = false;
         users.clementine.hashedPasswordFile = config.security.nix-secrets.secrets."clementine/linux".path;
       };
+
+      # for when usb is absolutely needed, disables charging support
+      specialisation.usb-host.configuration = {
+        system.nixos.tags = ["usb-host"];
+        vanilla-mobile.usb-gadget.enable = false;
+
+        boot.kernelPackages = lib.mkOverride 40 (
+          config.vanilla-mobile.installer.crossPkgs.linuxPackagesFor (
+            config.vanilla-mobile.installer.vanillaMobileCrossPkgs.linuxKernels.linux_sdm845.override {
+              kernelPatches = [
+                {
+                  name = "smbx-otg";
+                  patch = not-nix "patches/smbx-otg.patch";
+                }
+              ];
+            }
+          )
+        );
+
+        hardware.deviceTree = {
+          enable = true;
+          overlays = [
+            {
+              name = "usb-host";
+              dtsText = ''
+                /dts-v1/;
+                /plugin/;
+                / {
+                  compatible = "oneplus,enchilada";
+                  fragment@0 {
+                    target-path = "/soc@0/usb@a6f8800/usb@a600000";
+                    __overlay__ { dr_mode = "host"; };
+                  };
+                };
+              '';
+            }
+          ];
+        };
+      };
     }
   );
 }
