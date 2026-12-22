@@ -1,5 +1,12 @@
-{self, ...}: {
-  flake = {
+{
+  lib,
+  not-nix,
+  self,
+  ...
+}: {
+  flake = let
+    clem = lib.path.append (not-nix "clementine");
+  in {
     hjemCommonModules = {
       clementine-graphical = {pkgs, ...}: {
         packages = with pkgs; [
@@ -11,21 +18,17 @@
           vesktop
         ];
       };
-      clementine-headless = {
-        pkgs,
-        osConfig,
-        ...
-      }: {
+      clementine-headless = {pkgs, ...}: {
         environment.sessionVariables.EDITOR = "nvim";
         files = {
           ".ssh/config" = {
             permissions = "0600";
-            source = "${self}/not-nix/clementine/ssh/config";
+            source = clem "ssh/config";
             type = "copy";
           };
           ".ssh/id_ed25519_sk_rk.pub" = {
             permissions = "0644";
-            source = "${self}/not-nix/clementine/ssh/id_ed25519_sk_rk.pub";
+            source = clem "ssh/id_ed25519_sk_rk.pub";
             type = "copy";
           };
         };
@@ -177,8 +180,8 @@
               };
             };
           };
-          "lazyspotify/config.yml".source = "${self}/not-nix/clementine/lazyspotify.yml";
-          "vesktop/settings/settings.json".source = "${self}/not-nix/clementine/vesktop/settings.json";
+          "lazyspotify/config.yml".source = clem "lazyspotify.yml";
+          "vesktop/settings/settings.json".source = clem "vesktop/settings.json";
         };
       };
       clementine-headless.imports = with self; [

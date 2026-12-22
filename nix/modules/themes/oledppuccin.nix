@@ -1,19 +1,24 @@
-{self, ...}: {
+{
+  lib,
+  not-nix,
+  self,
+  ...
+}: {
   flake = let
-    theme = self + "/not-nix/themes/oledppuccin/";
+    theme = lib.path.append (not-nix "themes/oledppuccin");
   in {
     hjemCommonModules.oledppuccin = {
       rum.programs.kitty.settings.include = "oledppuccin.conf";
       xdg.config.files = {
         "bat/config".text = "--theme='oledppuccin'";
-        "bat/themes/oledppuccin.tmTheme".source = theme + "bat.tmTheme";
-        "eza/theme.yml".source = theme + "eza.yml";
+        "bat/themes/oledppuccin.tmTheme".source = theme "bat.tmTheme";
+        "eza/theme.yml".source = theme "eza.yml";
         "fish/conf.d/00-theme.fish".text = ''
           fish_config theme choose oledppuccin
         '';
-        "fish/themes/oledppuccin.theme".source = theme + "fish.theme";
-        "kitty/diff.conf".source = theme + "kitty/diff.conf";
-        "kitty/oledppuccin.conf".source = theme + "kitty/oledppuccin.conf";
+        "fish/themes/oledppuccin.theme".source = theme "fish.theme";
+        "kitty/diff.conf".source = theme "kitty/diff.conf";
+        "kitty/oledppuccin.conf".source = theme "kitty/oledppuccin.conf";
       };
     };
     hjemDarwinModules.oledppuccin = {config, ...}: {
@@ -29,10 +34,10 @@
       ...
     }: let
       qtTheme = ''
-         [Appearance]
-        color_scheme_path=${theme}qt.conf
-         custom_palette=true
-         style=kvantum-dark
+        [Appearance]
+        color_scheme_path=${theme "qt.conf"}
+        custom_palette=true
+        style=kvantum-dark
       '';
     in {
       imports = with self; [
@@ -40,7 +45,7 @@
         hjemNixosModules.themes-shared
       ];
       environment.sessionVariables = {
-        BEER_CONFIG = "${config.xdg.config.directory}/beer/beer.toml:${theme}beer.toml";
+        BEER_CONFIG = "${config.xdg.config.directory}/beer/beer.toml:${theme "beer.toml"}";
       };
       rum.misc.gtk = {
         packages = [
@@ -112,16 +117,16 @@
           };
           "qt5ct/qt5ct.conf".text = qtTheme;
           "qt6ct/qt6ct.conf".text = qtTheme;
-          "Kvantum/oledppuccin/oledppuccin.svg".source = theme + "kvantum/oledppuccin.svg";
-          "Kvantum/oledppuccin/oledppuccin.kvconfig".source = theme + "kvantum/oledppuccin.kvconfig";
+          "Kvantum/oledppuccin/oledppuccin.svg".source = theme "kvantum/oledppuccin.svg";
+          "Kvantum/oledppuccin/oledppuccin.kvconfig".source = theme "kvantum/oledppuccin.kvconfig";
           "Kvantum/kvantum.kvconfig".text = ''
             [General]
              theme=oledppuccin
           '';
         };
         data.files = {
-          "PrismLauncher/themes/oledppuccin/theme.json".source = theme + "prismlauncher/theme.json";
-          "PrismLauncher/themes/oledppuccin/themeStyle.css".source = theme + "prismlauncher/themeStyle.css";
+          "PrismLauncher/themes/oledppuccin/theme.json".source = theme "prismlauncher/theme.json";
+          "PrismLauncher/themes/oledppuccin/themeStyle.css".source = theme "prismlauncher/themeStyle.css";
         };
       };
     };
@@ -133,7 +138,7 @@
           "vt.default_blu=0,168,161,175,250,231,213,222,112,168,161,175,250,231,213,200"
         ];
         loader.limine = {
-          extraConfig = builtins.readFile (theme + "limine.conf");
+          extraConfig = builtins.readFile (theme "limine.conf");
           style.interface.branding = "";
         };
       };

@@ -1,4 +1,4 @@
-{self, ...}: {
+{not-nix, ...}: {
   flake.hjemNixosModules.presets-hyprland = {
     config,
     lib,
@@ -25,7 +25,7 @@
       '';
       xdg.config.files = lib.mkMerge (
         map (preset: {
-          "hypr/${preset}.lua".source = "${self}/not-nix/presets/hyprland/${preset}.lua";
+          "hypr/${preset}.lua".source = not-nix "presets/hyprland/${preset}.lua";
         })
         presets
       );

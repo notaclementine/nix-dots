@@ -1,4 +1,8 @@
-{self, ...}: {
+{
+  self,
+  not-nix,
+  ...
+}: {
   flake.hjemCommonModules.headless = {
     rum.programs = {
       fish.enable = true;
@@ -27,7 +31,7 @@
           abbr -a --position command ls eza
           abbr -a --position command lt "eza -T"
         '';
-      "fish/conf.d/rexies_prompt.fish".source = "${self}/not-nix/presets/fish/rexies_prompt.fish";
+      "fish/conf.d/rexies_prompt.fish".source = not-nix "presets/fish/rexies_prompt.fish";
     };
   };
 

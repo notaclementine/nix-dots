@@ -1,6 +1,6 @@
 {
   inputs,
-  self,
+  not-nix,
   ...
 }: {
   flake.nixosModules.daiya-circus = {config, ...}: {
@@ -59,7 +59,7 @@
                 }
               ];
               tls = {
-                cert_file = "${self}/not-nix/other/circus/runner.crt";
+                cert_file = not-nix "other/circus/runner.crt";
                 key_file = config.security.nix-secrets.secrets."other/circus/runner-key".path;
                 require_client_cert = false;
               };

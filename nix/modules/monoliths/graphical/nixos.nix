@@ -1,6 +1,7 @@
 {
   self,
   moduleWithSystem,
+  not-nix,
   ...
 }: {
   flake.nixosModules.graphical = moduleWithSystem ({inputs', ...}: {
@@ -13,7 +14,7 @@
       self.nixosModules.headless
     ];
     environment = {
-      etc."tuigreet/config.toml".source = "${self}/not-nix/presets/tuigreet.toml";
+      etc."tuigreet/config.toml".source = not-nix "presets/tuigreet.toml";
       sessionVariables = {
         NIXOS_OZONE_WL = "1";
         PROTON_ENABLE_WAYLAND = "1";

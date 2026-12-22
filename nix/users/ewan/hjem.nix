@@ -1,4 +1,8 @@
-{self, ...}: {
+{
+  self,
+  not-nix,
+  ...
+}: {
   flake.hjemNixosModules.ewan = {
     pkgs,
     lib,
@@ -85,9 +89,9 @@
       lua
       */
       ''
-        hl.bind("mouse:276", hl.dsp.exec_cmd("${self}/not-nix/ewan/autoclicker.sh"))
-        hl.bind("F6", hl.dsp.exec_cmd("${self}/not-nix/ewan/antiafk.sh"))
-        hl.bind("F7", hl.dsp.exec_cmd("${self}/not-nix/ewan/fspam.sh"))
+        hl.bind("mouse:276", hl.dsp.exec_cmd("${not-nix "ewan/autoclicker.sh"}"))
+        hl.bind("F6", hl.dsp.exec_cmd("${not-nix "ewan/antiafk.sh"}"))
+        hl.bind("F7", hl.dsp.exec_cmd("${not-nix "ewan/fspam.sh"}"))
       '';
   };
 }
