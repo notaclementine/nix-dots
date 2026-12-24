@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.lena-hardware = {
+  flake.nixosModules.kaie-hardware = {
     lib,
     modulesPath,
     ...

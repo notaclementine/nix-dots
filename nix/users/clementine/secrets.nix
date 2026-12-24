@@ -7,7 +7,7 @@
           recipients = [
             "daiya"
             "fido"
-            "lena"
+            "kaie"
             "shin"
             "yubikey"
           ];
@@ -21,7 +21,7 @@
           owner = "clementine";
           recipients = [
             "fido"
-            "lena"
+            "kaie"
             "shin"
             "yubikey"
           ];
@@ -31,7 +31,7 @@
     clementine-eduroam = {
       security.nix-secrets.secrets."clementine/wifi/eduroam".recipients = [
         "fido"
-        "lena"
+        "kaie"
         "yubikey"
       ];
     };

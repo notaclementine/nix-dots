@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.hjemNixosModules.lena-hyprland = {lib, ...}: {
+  flake.hjemNixosModules.kaie-hyprland = {lib, ...}: {
     imports = with self.hjemNixosModules; [
       hyprland
       presets-hyprland
