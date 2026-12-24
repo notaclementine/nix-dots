@@ -156,6 +156,49 @@
 
     packages = [wvkbd];
     systemd.services = {
+      alert-slider = {
+        description = "Alert slider blanks screen and disables touch";
+        after = ["graphical-session.target"];
+        partOf = ["graphical-session.target"];
+        wantedBy = ["graphical-session.target"];
+        serviceConfig = {
+          Restart = "on-failure";
+          ExecStart =
+            pkgs.writers.writePython3 "alert-slider" {
+              libraries = [pkgs.python3Packages.evdev];
+              flakeIgnore = ["E501"];
+            }
+            /*
+            python
+            */
+            ''
+              import subprocess
+              import evdev
+
+              TOUCH = "synaptics-s3706b"
+              SND_PROFILE = 0x22
+
+
+              def hypr(code):
+                  subprocess.run(["/run/current-system/sw/bin/hyprctl", "eval", code])
+
+
+              def apply(value):
+                  touch = "true" if value == 2 else "false"
+                  dpms = "off" if value == 0 else "on"
+                  hypr(f'hl.device({{ name = "{TOUCH}", enabled = {touch} }})')
+                  hypr(f'hl.dispatch(hl.dsp.dpms({{ action = "{dpms}" }}))')
+
+
+              dev = evdev.InputDevice("/dev/input/alert-slider")
+              apply(dev.absinfo(SND_PROFILE).value)
+              for event in dev.read_loop():
+                  if event.type == evdev.ecodes.EV_ABS and event.code == SND_PROFILE:
+                      apply(event.value)
+            '';
+        };
+      };
+
       wvkbd = {
         description = "On-screen keyboard";
         after = ["graphical-session.target"];
