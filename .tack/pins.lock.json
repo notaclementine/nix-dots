@@ -50,9 +50,9 @@
     "type": "git",
     "url": "https://codeberg.org/wvhulle/bootvine",
     "ref": "HEAD",
-    "rev": "8b5ddfd946af4eb4dca21d583f339660a2eb5e23",
-    "narHash": "sha256-IAio6ZctCIXkBF1UOftPPNoJpA0IKOTpP9bTRpo5zto=",
-    "lastModified": 1797789801
+    "rev": "2ef10ae71bc60b66b156c190f5c03f283ef7b07d",
+    "narHash": "sha256-MzRaOvHJI4h/G+lJVctae2Wx5F2FeXG1nNUezrB+PSo=",
+    "lastModified": 1798294184
   },
   "brewery": {
     "type": "git",

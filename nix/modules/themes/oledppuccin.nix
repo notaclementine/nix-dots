@@ -131,17 +131,76 @@
       };
     };
     nixosModules.oledppuccin = {
-      boot = {
-        kernelParams = [
-          "vt.default_red=0,243,166,249,137,245,148,186,88,243,166,249,137,245,148,166"
-          "vt.default_grn=0,139,227,226,180,194,226,194,91,139,227,226,180,194,226,173"
-          "vt.default_blu=0,168,161,175,250,231,213,222,112,168,161,175,250,231,213,200"
-        ];
-        loader.limine = {
-          extraConfig = builtins.readFile (theme "limine.conf");
-          style.interface.branding = "";
+      boot.loader.limine = {
+        extraConfig = builtins.readFile (theme "limine.conf");
+        style.interface.branding = "";
+      };
+      services = {
+        bootvine.settings.colors = {
+          header = {
+            host-background = 5;
+            system-background = 4;
+            generation-background = 6;
+            kernel-background = 2;
+          };
+          phases.current = 5;
+          tree = {
+            target = 5;
+            current-root-target = 5;
+            running-marker = 5;
+          };
+          timeline = {
+            phase = 5;
+            running = 5;
+          };
+          footer.running = 5;
+          password.frame = 5;
+        };
+
+        kmscon.config = {
+          palette = "custom";
+
+          palette-black = "69,71,90";
+          palette-red = "243,139,168";
+          palette-green = "166,227,161";
+          palette-yellow = "249,226,175";
+          palette-blue = "137,180,250";
+          palette-magenta = "203,166,247";
+          palette-cyan = "148,226,213";
+          palette-light-grey = "186,194,222";
+
+          palette-dark-grey = "88,91,112";
+          palette-light-red = "243,139,168";
+          palette-light-green = "166,227,161";
+          palette-light-yellow = "249,226,175";
+          palette-light-blue = "137,180,250";
+          palette-light-magenta = "203,166,247";
+          palette-light-cyan = "148,226,213";
+          palette-white = "166,173,200";
+
+          palette-foreground = "205,214,244";
+          palette-background = "0,0,0";
         };
       };
+
+      console.colors = [
+        "000000"
+        "f38ba8"
+        "a6e3a1"
+        "f9e2af"
+        "89b4fa"
+        "cba6f7"
+        "94e2d5"
+        "bac2de"
+        "585b70"
+        "f38ba8"
+        "a6e3a1"
+        "f9e2af"
+        "89b4fa"
+        "cba6f7"
+        "94e2d5"
+        "a6adc8"
+      ];
     };
   };
 }
