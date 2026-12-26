@@ -13,6 +13,7 @@
     }: {
       imports = [
         (modulesPath + "/installer/scan/not-detected.nix")
+        self.nixosModules.disko-mobile-luks
       ];
       boot = {
         initrd.systemd.services = {

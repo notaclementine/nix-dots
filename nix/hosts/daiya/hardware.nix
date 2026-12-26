@@ -6,7 +6,7 @@
   }: {
     imports = [
       (modulesPath + "/profiles/qemu-guest.nix")
-      self.nixosModules.imperm-btrfs
+      self.nixosModules.disko-gpt-plain
     ];
     boot = {
       initrd.availableKernelModules = [

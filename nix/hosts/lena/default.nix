@@ -6,6 +6,7 @@
   flake.nixosConfigurations.lena = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       asahi
+      btrfs-ephemeral
       clementine-graphical
       hyprland
       lena-config
@@ -13,7 +14,6 @@
       lena-hjem
       limine
       lix
-      preservation
       self.secretModules.clementine-eduroam
     ];
   };

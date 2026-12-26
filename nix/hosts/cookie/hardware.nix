@@ -6,7 +6,7 @@
   }: {
     imports = [
       (modulesPath + "/installer/scan/not-detected.nix")
-      self.nixosModules.imperm-btrfs
+      self.nixosModules.disko-gpt-plain
     ];
     boot = {
       initrd.availableKernelModules = [
