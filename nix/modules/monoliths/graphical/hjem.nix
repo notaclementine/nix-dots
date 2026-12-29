@@ -25,7 +25,6 @@
     imports = with self; [
       hjemCommonModules.graphical
       hjemNixosModules.beer
-      hjemNixosModules.easyeffects
       hjemNixosModules.headless
       hjemNixosModules.swaybg
     ];

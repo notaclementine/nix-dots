@@ -2,6 +2,7 @@
   flake.nixosModules.kaie-hjem = {pkgs, ...}: {
     hjem.users.clementine = {
       imports = with self.hjemNixosModules; [
+        easyeffects
         kaie-hyprland
         modprobed-db
       ];

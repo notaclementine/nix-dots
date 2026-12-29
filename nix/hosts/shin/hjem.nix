@@ -2,6 +2,7 @@
   flake.nixosModules.shin-hjem = {pkgs, ...}: {
     hjem.users.clementine = {
       imports = with self.hjemNixosModules; [
+        easyeffects
         shin-hyprland
       ];
       packages = with pkgs; [
