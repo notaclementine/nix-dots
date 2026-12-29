@@ -14,6 +14,15 @@
       };
     };
     programs.ydotool.enable = true;
+    services.udev.packages = [
+      (pkgs.writeTextFile {
+        name = "yunzii-al80-udev-rules";
+        destination = "/etc/udev/rules.d/70-yunzii-al80.rules";
+        text = ''
+          KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="28e9", ATTRS{idProduct}=="30af", TAG+="uaccess"
+        '';
+      })
+    ];
     users = {
       groups.ewan = {
         gid = 2000;

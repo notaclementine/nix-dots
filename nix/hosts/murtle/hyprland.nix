@@ -39,7 +39,6 @@
             input = {
                 accel_profile = "flat",
                 follow_mouse = 1,
-                kb_layout = "gb",
                 sensitivity = 0,
             },
         })

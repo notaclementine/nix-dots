@@ -68,12 +68,6 @@
           ui = {
             default-command = "log";
             diff-editor = ":builtin";
-            diff-formatter = [
-              "kitten"
-              "diff"
-              "$left"
-              "$right"
-            ];
             editor = "nvim";
             merge-editor = ":builtin";
           };

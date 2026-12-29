@@ -26,6 +26,7 @@
         enable = true;
         capSysNice = true;
       };
+      nh.flake = "/persistent/dotfiles";
     };
     security.nix-secrets.identityPaths = ["/persistent/nix-keys/age-identity.txt"];
     services.pipewire.extraConfig.pipewire."92-custom-quantum" = {

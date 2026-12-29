@@ -16,8 +16,8 @@
           turtle-hyprland
         ];
         packages = with pkgs; [
+          chromium
           plezy
-          spotify
         ];
         theme.wallpapers = {
           "DP-1" = "jjk-02.png";
