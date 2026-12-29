@@ -23,7 +23,18 @@
     };
     programs.nh.flake = "/persistent/dotfiles";
     security.nix-secrets.identityPaths = ["/persistent/keys/age-identity.txt"];
-    services.openssh.settings.PasswordAuthentication = false; # force login to only yubikey
+    services = {
+      openssh.settings.PasswordAuthentication = false; # force login to only yubikey
+      tailscale.useRoutingFeatures = lib.mkForce "both";
+    };
+    systemd.network.links."10-enp0s6" = {
+      matchConfig.MACAddress = "02:00:17:10:ec:9c";
+      linkConfig = {
+        NamePolicy = "keep kernel database onboard slot path";
+        GenericReceiveOffloadUDPForwarding = true;
+        GenericReceiveOffloadList = false;
+      };
+    };
     time.timeZone = "Europe/London";
     users = {
       mutableUsers = false;
