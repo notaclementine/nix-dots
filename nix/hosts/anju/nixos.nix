@@ -26,7 +26,14 @@
       "/persistent/trucs/age-identity.txt"
       "/persistent/trucs/age-identity-pq.txt"
     ];
-    services.openssh.settings.PasswordAuthentication = false; # force login to only yubikey
+    services = {
+      openssh.settings.PasswordAuthentication = false; # force login to only yubikey
+      tailscale.useRoutingFeatures = lib.mkForce "both";
+    };
+    systemd.network.links."10-ethernet".linkConfig = {
+      GenericReceiveOffloadUDPForwarding = true;
+      GenericReceiveOffloadList = false;
+    };
     time.timeZone = "Europe/London";
     users = {
       mutableUsers = false;

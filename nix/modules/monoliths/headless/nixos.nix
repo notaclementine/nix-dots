@@ -209,6 +209,14 @@
               DHCP = "ipv4";
               IPv6AcceptRA = true;
             };
+            routingPolicyRules = [
+              {
+                Family = "ipv4";
+                Table = "main";
+                Priority = 5200;
+                SuppressPrefixLength = 0;
+              }
+            ];
           };
         };
         services."user@".serviceConfig.LimitMEMLOCK = "infinity";
