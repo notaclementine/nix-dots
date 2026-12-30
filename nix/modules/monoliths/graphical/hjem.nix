@@ -5,6 +5,7 @@
         settings = {
           action_alias = "kitty_scrollback_nvim kitten ${pkgs.vimPlugins.kitty-scrollback-nvim}/python/kitty_scrollback_nvim.py";
           allow_remote_control = "socket-only";
+          font_family = "AtkynsonMono Nerd Font Mono";
           listen_on = "unix:/tmp/kitty";
           map = [
             "kitty_mod+g kitty_scrollback_nvim --config ksb_builtin_last_cmd_output"

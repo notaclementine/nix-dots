@@ -24,7 +24,7 @@
         };
       };
       binds.whichKey.enable = true;
-      clipboard.providers.wl-copy.enable = true;
+      clipboard.providers.wl-copy.enable = pkgs.stdenv.hostPlatform.isLinux;
       extraPlugins = {
         kitty-scrollback = {
           package = pkgs.vimPlugins.kitty-scrollback-nvim;

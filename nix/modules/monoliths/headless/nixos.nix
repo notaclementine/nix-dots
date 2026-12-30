@@ -30,10 +30,7 @@
       ];
       boot.zfs.forceImportRoot = lib.mkDefault false;
       environment = {
-        sessionVariables = {
-          MANPAGER = "nvim -n --cmd 'set laststatus=0 nonumber noruler noshowcmd' +Man!";
-          NH_ELEVATION_STRATEGY = "run0";
-        };
+        sessionVariables.NH_ELEVATION_STRATEGY = "run0";
         systemPackages = with pkgs; [
           cryptsetup
           e2fsprogs
@@ -86,14 +83,6 @@
       programs = {
         bat.enable = true;
         git.enable = true;
-        nh = {
-          enable = true;
-          package = inputs'.nh.packages.default;
-          clean = {
-            enable = true;
-            extraArgs = "--keep-since 4d --keep 10";
-          };
-        };
         ssh = {
           startAgent = true;
           knownHosts."[git.notashelf.dev]:33".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGGK5gXiYMOaN7quJwoZOsAhNJNCNnup/XbGqOjwRAaI";
@@ -109,10 +98,6 @@
         tack = {
           enable = true;
           nixConfTokens = true;
-        };
-        zoxide = {
-          enable = true;
-          enableFishIntegration = true;
         };
         nano.enable = lib.mkForce false;
         nixdg-ninja.enable = true;

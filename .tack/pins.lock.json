@@ -68,9 +68,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "cade",
-    "rev": "caa3270be0f682d6a5518155c280e493a4e327af",
-    "narHash": "sha256-UolrJLzJ4V/rM19fcsq6pra86emS5S+y7Ilh5AIGh6Q=",
-    "lastModified": 1797412638,
+    "rev": "044c577856766119f266118740c8f545c3b5b10a",
+    "narHash": "sha256-7ttyzaBwOWb/bwhiDzga0zPE8xpfKUZtOHr4ryxmPZk=",
+    "lastModified": 1798622377,
     "public": true
   },
   "circus": {
@@ -121,9 +121,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "2d8b7ddf13dbde7c672784fb3dc9dce9f7adf9a7",
-    "narHash": "sha256-0ncpjIJXktcXMzmo7vffIra7C3X6xG5gl9mcfq9o7Yk=",
-    "lastModified": 1797112326
+    "rev": "757b2ac18143970ba45009f8d809ea76bcc59f10",
+    "narHash": "sha256-WL2OgzSqwHhEZ4HJlI2k4GCI8+ibVhZ8uygg5vvNmo0=",
+    "lastModified": 1797947096
   },
   "flake-parts": {
     "type": "github",
@@ -174,9 +174,9 @@
     "type": "git",
     "url": "https://git.lix.systems/lix-project/lix",
     "ref": "HEAD",
-    "rev": "12518ac9d2cb4921435e8806918aa127edec9e90",
-    "narHash": "sha256-xpL/EhbPXUVId07hoQZM4U5rm+KIUuvJR5uWbhY7kNg=",
-    "lastModified": 1797794639
+    "rev": "02216aabd3b7d41e996f199a090a832d777434ed",
+    "narHash": "sha256-6DwXW+jgst5GujA49PtMFYOL6sZeVVkWXAnC3rEBTpY=",
+    "lastModified": 1798491905
   },
   "mobile": {
     "type": "github",
@@ -218,9 +218,9 @@
     "type": "github",
     "owner": "unnamed-systems",
     "repo": "nix-secrets",
-    "rev": "7f59b79da8cba39b8b61d0e96d222ad1d721924d",
-    "narHash": "sha256-SNC/EQEOoc4WZL8T+H1Gam3t5uKOcoFQZtNUN6p5hNQ=",
-    "lastModified": 1797669279,
+    "rev": "066b63f92e22c0029d4ce5c4215fb8036cd691a2",
+    "narHash": "sha256-DnrDtgL9a40dYKBa7FRkDVrDot2m3RK5g6WfBqEPijc=",
+    "lastModified": 1798569959,
     "public": true
   },
   "nixdg-ninja": {
@@ -270,17 +270,17 @@
     "type": "github",
     "owner": "rust-lang",
     "repo": "rust-analyzer",
-    "rev": "271bcc0ad9d89541511fbd9288e8a613b53bafc5",
-    "narHash": "sha256-BbR8+M4xH/fu1OZJQW9wHql+CHuAbvLMK/ha11Y3keE=",
-    "lastModified": 1796950381
+    "rev": "f7b00e7289dc3bf8fb2674932b902f5429c2246d",
+    "narHash": "sha256-uM4JF0l2TMXZivVPtvyhS+9YV8zVpaEeyaO4CZfBQII=",
+    "lastModified": 1797864150
   },
   "sable": {
     "type": "git",
     "url": "https://git.sable.moe/SableClient/sable-next",
     "ref": "HEAD",
-    "rev": "c9002c5d926c6511a2b0b8dd8c5c0e5c706a1404",
-    "narHash": "sha256-0aHUv6tGl1hXpMz5XTcs0PnawdG7oksM4FSraFMLUZs=",
-    "lastModified": 1797949067
+    "rev": "117eca1b2b495d6895a02fff232f95f728e83d03",
+    "narHash": "sha256-FT49MO0uAGAI8pujcb/RH6Qpp0OAvU7eAKRO4s24aS0=",
+    "lastModified": 1798572239
   },
   "super-secret": {
     "type": "github",
