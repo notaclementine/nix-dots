@@ -4,6 +4,7 @@
   ...
 }: {
   flake.commonModules.headless = moduleWithSystem ({inputs', ...}: {
+    config,
     lib,
     pkgs,
     ...
@@ -55,6 +56,9 @@
       ];
     };
     nix = {
+      extraOptions = ''
+        !include ${config.security.nix-secrets.secrets."gh-token".path}
+      '';
       channel.enable = false;
       settings = {
         experimental-features = [

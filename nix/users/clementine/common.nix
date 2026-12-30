@@ -1,12 +1,22 @@
-{moduleWithSystem, ...}: {
+{
+  moduleWithSystem,
+  self,
+  ...
+}: {
   flake.commonModules = {
     clementine-graphical = moduleWithSystem ({inputs', ...}: {pkgs, ...}: {
+      imports = with self; [
+        secretModules.clementine-graphical
+      ];
       environment.systemPackages = [
         inputs'.sable.packages.sable-desktop
         pkgs.yubikey-manager
       ];
     });
     clementine-headless = {pkgs, ...}: {
+      imports = with self; [
+        secretModules.clementine-headless
+      ];
       hjem.users.clementine = {
         enable = true;
         user = "clementine";

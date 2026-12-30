@@ -4,7 +4,6 @@
       imports = with self; [
         commonModules.clementine-graphical
         nixosModules.clementine-headless
-        secretModules.clementine-graphical
       ];
       hjem.users.clementine.imports = [self.hjemNixosModules.clementine-graphical];
       services = {
@@ -63,7 +62,6 @@
         commonModules.clementine-headless
         nixosModules.clementine-preservation
         nixosModules.oledppuccin
-        secretModules.clementine-headless
       ];
       hjem.users.clementine = {
         imports = [self.hjemNixosModules.clementine-headless];

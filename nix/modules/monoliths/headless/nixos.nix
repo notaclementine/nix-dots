@@ -5,7 +5,7 @@
   ...
 }: {
   flake.nixosModules.headless = moduleWithSystem (
-    {inputs', ...}: {
+    {
       config,
       lib,
       pkgs,
@@ -62,23 +62,18 @@
         nftables.enable = true;
         useDHCP = false;
       };
-      nix = {
-        extraOptions = ''
-          !include ${config.security.nix-secrets.secrets."gh-token".path}
-        '';
-        settings = {
-          auto-allocate-uids = true;
-          auto-optimise-store = true;
-          use-cgroups = true;
-          experimental-features = [
-            "auto-allocate-uids"
-            "cgroups"
-          ];
-          trusted-users = [
-            "root"
-            "@wheel"
-          ];
-        };
+      nix.settings = {
+        auto-allocate-uids = true;
+        auto-optimise-store = true;
+        use-cgroups = true;
+        experimental-features = [
+          "auto-allocate-uids"
+          "cgroups"
+        ];
+        trusted-users = [
+          "root"
+          "@wheel"
+        ];
       };
       programs = {
         bat.enable = true;

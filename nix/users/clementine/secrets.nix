@@ -6,6 +6,7 @@
           neededForUsers = true;
           recipients = [
             "anju"
+            "annette"
             "daiya"
             "fido"
             "kaie"
@@ -21,6 +22,7 @@
           group = "clementine";
           owner = "clementine";
           recipients = [
+            "annette"
             "fido"
             "kaie"
             "shin"

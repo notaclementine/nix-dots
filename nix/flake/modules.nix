@@ -92,7 +92,6 @@ in {
 
       secretModules = mkModulesOption {
         name = "secretModules";
-        class = "nixos";
         description = ''
           Optional per-host `nix-secrets` declarations. `nix-secrets`
           attempts to decrypt every secret declared for a host's
