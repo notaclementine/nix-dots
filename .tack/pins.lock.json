@@ -278,9 +278,9 @@
     "type": "git",
     "url": "https://git.sable.moe/SableClient/sable-next",
     "ref": "HEAD",
-    "rev": "117eca1b2b495d6895a02fff232f95f728e83d03",
-    "narHash": "sha256-FT49MO0uAGAI8pujcb/RH6Qpp0OAvU7eAKRO4s24aS0=",
-    "lastModified": 1798572239
+    "rev": "f7deb693ed0b7e2b4ed333136e3a1e6289f6d493",
+    "narHash": "sha256-T4Fxfrg1TiFhGSP3KIVrpycBADXq0BNHRB/RMMw/tfM=",
+    "lastModified": 1798719537
   },
   "super-secret": {
     "type": "github",
