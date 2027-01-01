@@ -27,6 +27,10 @@
       "/persistent/trucs/age-identity-pq.txt"
     ];
     services = {
+      caddy.virtualHosts."assets.clementine.moe".extraConfig = ''
+        root * /swimming-pool/assets
+        file_server browse
+      '';
       openssh.settings.PasswordAuthentication = false; # force login to only yubikey
       tailscale.useRoutingFeatures = lib.mkForce "both";
     };
