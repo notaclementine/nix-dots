@@ -75,6 +75,7 @@
     };
     programs = {
       bat.enable = true;
+      fuse.enable = true;
       git.enable = true;
       ssh = {
         startAgent = true;
